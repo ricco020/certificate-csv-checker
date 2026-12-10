@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificate CSV checker: find duplicates and long names before you print</title>
+<meta name="description" content="Free in-browser checker for a certificate or diploma list in CSV: duplicate names, empty fields, mixed date formats, names too long for one line. Nothing is uploaded.">
+<link rel="canonical" href="https://ricco020.github.io/certificate-csv-checker/">
+<style>
+body{font:16px/1.55 Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#1d1b16;background:#faf7f0}
+h1{font-size:1.7rem;margin-bottom:.2rem}textarea{width:100%;height:11rem;font:14px monospace;padding:.6rem;box-sizing:border-box}
+button{font:inherit;padding:.5rem 1rem;background:#7a1f2b;color:#fff;border:0;border-radius:4px;cursor:pointer;margin:.6rem 0}
+li{margin:.25rem 0}.ok{color:#1b6b34}.bad{color:#a11}code{background:#eee;padding:0 .25rem}
+footer{margin-top:2.5rem;border-top:1px solid #ccc;padding-top:1rem;font-size:.95rem}
+</style></head><body>
+<h1>Certificate CSV checker</h1>
+<p>Paste the list you plan to turn into certificates, diplomas or awards. The first row must be a header (for example <code>name,description,date,group</code>). Everything runs in your browser, nothing is uploaded.</p>
+<textarea id="t" spellcheck="false">name,description,date,group
+Maya Lopez,Perfect attendance,2026-12-18,Grade 4B
+Noah Kim,Reading champion,2026-12-18,Grade 4B
+Maya Lopez,Science fair second place,18/12/2026,Grade 5A</textarea><br>
+<label>Longest name that fits on one line: <input id="n" type="number" value="32" min="10" max="80" style="width:4rem"> characters</label><br>
+<button onclick="run()">Check the list</button>
+<ul id="o"></ul>
+<h2>What is checked</h2>
+<ul>
+<li>Rows with a different number of columns than the header (usually an unquoted comma).</li>
+<li>Empty name or empty required fields.</li>
+<li>Duplicate names, after trimming spaces and ignoring case.</li>
+<li>Mixed date formats in the date column (ISO, day/month/year, month/day/year).</li>
+<li>Names longer than the limit you set, which wrap to a second line on most layouts.</li>
+<li>Broken accents (the replacement character) from a wrong file encoding.</li>
+</ul>
+<footer>
+<p>Once the list is clean, a free Android app, <a href="https://play.google.com/store/apps/details?id=com.play3rs.certificatemaker&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dcsv-checker">Certificate Maker</a>, can import the CSV and produce one multi-page PDF for the whole class or team (bulk import is a Pro feature). This checker works with any tool.</p>
+</footer>
+<script>
+function parse(txt){const rows=[];let r=[],f='',q=false;
+for(let i=0;i<txt.length;i++){const c=txt[i];
+if(q){if(c=='"'){if(txt[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+else if(c=='"')q=true;else if(c==','){r.push(f);f=''}
+else if(c=='\n'||c=='\r'){if(c=='\r'&&txt[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()!==''))rows.push(r);r=[]}
+else f+=c}
+r.push(f);if(r.some(x=>x.trim()!==''))rows.push(r);return rows}
+function fmt(d){d=d.trim();if(/^\d{4}-\d{2}-\d{2}$/.test(d))return'ISO';
+const m=d.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})$/);if(m){const a=+m[1],b=+m[2];
+if(a>12)return'D/M/Y';if(b>12)return'M/D/Y';return'D/M or M/D (ambiguous)'}return d?'other':'empty'}
+function run(){const o=document.getElementById('o');o.innerHTML='';
+const add=(c,t)=>{const li=document.createElement('li');li.className=c;li.textContent=t;o.appendChild(li)};
+const rows=parse(document.getElementById('t').value);
+if(rows.length<2){add('bad','Need a header row and at least one data row.');return}
+const h=rows[0].map(x=>x.trim().toLowerCase()),data=rows.slice(1);
+const ni=h.indexOf('name'),di=h.indexOf('date'),lim=+document.getElementById('n').value;
+add('ok',data.length+' data rows, '+h.length+' columns: '+h.join(', '));
+let bad=0;
+data.forEach((r,i)=>{const ln=i+2;
+if(r.length!==h.length){add('bad','Line '+ln+': '+r.length+' columns instead of '+h.length+' (a comma inside a field needs double quotes).');bad++}
+if(ni<0)return;const nm=(r[ni]||'').trim();
+if(!nm){add('bad','Line '+ln+': empty name.');bad++}
+if(nm.length>lim){add('bad','Line '+ln+': name has '+nm.length+' characters (limit '+lim+'): '+nm);bad++}
+if(/�/.test(r.join(''))){add('bad','Line '+ln+': broken characters, save the file as UTF-8.');bad++}
+r.forEach((v,k)=>{if(r.length===h.length&&!v.trim()&&k!==ni){add('bad','Line '+ln+': empty "'+h[k]+'".');bad++}})});
+if(ni<0)add('bad','No "name" column in the header.');else{
+const seen={};data.forEach((r,i)=>{const k=(r[ni]||'').trim().toLowerCase();if(!k)return;(seen[k]=seen[k]||[]).push(i+2)});
+Object.keys(seen).forEach(k=>{if(seen[k].length>1){add('bad','Duplicate name "'+k+'" on lines '+seen[k].join(', ')+' (fine if it is two different awards, check anyway).');bad++}})}
+if(di>=0){const s={};data.forEach(r=>{const f=fmt(r[di]||'');s[f]=(s[f]||0)+1});
+const ks=Object.keys(s).filter(k=>k!=='empty');if(ks.length>1){add('bad','Mixed date formats: '+ks.map(k=>k+' ('+s[k]+')').join(', '));bad++}}
+if(!bad)add('ok','No problem found. The list is ready to import.')}
+run();
+</script></body></html>
