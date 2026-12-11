@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How long can a name be on a certificate? Characters per line by paper size and font</title>
+<meta name="description" content="Free calculator: how many characters of a recipient name fit on one line of a printed certificate (A4 or US Letter, landscape or portrait, classic or modern font), with the font size in points and the auto-shrink limit. Runs in your browser.">
+<link rel="canonical" href="https://ricco020.github.io/certificate-csv-checker/name-length/">
+<style>
+body{font:16px/1.55 Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#1d1b16;background:#faf7f0}
+h1{font-size:1.7rem;margin-bottom:.2rem}label{display:block;margin:.5rem 0}input,select{font:inherit;padding:.3rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ccc;padding:.35rem .5rem;text-align:right}th:first-child,td:first-child{text-align:left}
+.ok{color:#1b6b34}.bad{color:#a11}code{background:#eee;padding:0 .25rem}
+footer{margin-top:2.5rem;border-top:1px solid #ccc;padding-top:1rem;font-size:.95rem}
+</style></head><body>
+<h1>How long can a name be on a certificate?</h1>
+<p>A recipient name is printed on a single line. This calculator uses the layout rules of a bulk certificate printer: the name box is 80% of the page width, measured with a 4% safety margin, the name starts at 8.4% of the page width in a classic serif and 7.0% in a modern sans, and it shrinks automatically down to 72% before it wraps.</p>
+<label>Paper <select id="p"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+<label>Orientation <select id="o"><option value="l">Landscape</option><option value="p">Portrait</option></select></label>
+<label>Font <select id="f"><option value="0.084">Classic serif (8.4% of page width)</option><option value="0.070">Modern sans (7.0%)</option></select></label>
+<label>Average glyph width, in em (0.42 is typical for mixed-case names, 0.55 for capitals) <input id="w" type="number" value="0.42" step="0.01" min="0.3" max="0.7" style="width:5rem"></label>
+<label>Name to test <input id="n" value="Maria Fernanda de los Angeles Gonzalez-Rodriguez" style="width:100%"></label>
+<ul id="r"></ul>
+<h2>Why the number changes with the font and not with the paper</h2>
+<p>Every size is a fraction of the page width, so A4 and Letter hold the same number of characters; only the point size changes. A longer name does not fit by shrinking the page, it needs a smaller fraction or a second line.</p>
+<table><tr><th>Font</th><th>Characters at full size</th><th>Characters at 72% (auto-shrink limit)</th></tr><tbody id="t"></tbody></table>
+<p>These counts are estimates for an average glyph width: narrow letters (i, l, t) gain a few characters, capitals and wide letters (M, W) lose some. Test the real names before you print a whole class.</p>
+<footer>
+<p>For a whole list at once, the free Android app <a href="https://play.google.com/store/apps/details?id=com.play3rs.certificatemaker&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dname-length">Certificate Maker</a> fits and shrinks each name for you (bulk import is a Pro feature). See also the <a href="../">certificate CSV checker</a>, which flags the names that are too long before you print.</p>
+</footer>
+<script>
+const BOX=0.8,SAFE=0.96,MIN=0.72;
+const PT={a4:[841.89,595.28],letter:[792,612]};
+function run(){
+ const w=+document.getElementById('w').value,s=+document.getElementById('f').value,
+  pp=document.getElementById('p').value,po=document.getElementById('o').value;
+ const W=po=='l'?PT[pp][0]:PT[pp][1];
+ const pt=s*W,avail=BOX*SAFE*W,n=document.getElementById('n').value.trim().length;
+ const need=n*w*pt,scale=Math.min(1,avail/need);
+ const li=document.getElementById('r');li.innerHTML='';
+ const add=(t,c)=>{const e=document.createElement('li');e.textContent=t;if(c)e.className=c;li.appendChild(e)};
+ add('Page width '+W.toFixed(1)+' pt, name font '+pt.toFixed(1)+' pt, line width available '+avail.toFixed(1)+' pt.');
+ add('Your name has '+n+' characters, estimated width '+need.toFixed(0)+' pt.');
+ if(need<=avail)add('Fits on one line at full size.','ok');
+ else if(scale>=MIN)add('Shrinks to '+(scale*100).toFixed(0)+'% ('+(pt*scale).toFixed(1)+' pt) and still fits on one line.','ok');
+ else add('Too long: even at '+(MIN*100)+'% it needs '+(need*MIN/avail*100).toFixed(0)+'% of the line. Shorten it or allow two lines.','bad');
+ const tb=document.getElementById('t');tb.innerHTML='';
+ [['Classic serif',0.084],['Modern sans',0.070]].forEach(([k,sz])=>{
+  const full=Math.floor(BOX*SAFE/(sz*w)),sh=Math.floor(BOX*SAFE/(sz*w*MIN));
+  const r=document.createElement('tr');r.innerHTML='<td>'+k+'</td><td>'+full+'</td><td>'+sh+'</td>';tb.appendChild(r)});
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',run));run();
+</script></body></html>
