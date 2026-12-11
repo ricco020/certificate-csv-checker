@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificate wording: what to write on a certificate of achievement, completion or appreciation</title>
+<meta name="description" content="Free certificate wording generator: pick a title and a reason, add a name, date and signer, copy the finished text. 9 titles and 7 ready-made lines for school, sports, training and work. Runs in your browser.">
+<link rel="canonical" href="https://ricco020.github.io/certificate-csv-checker/certificate-wording/">
+<style>
+body{font:16px/1.55 Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#1d1b16;background:#faf7f0}
+h1{font-size:1.7rem;margin-bottom:.2rem}label{display:block;margin:.5rem 0}input,select,button{font:inherit;padding:.3rem}
+.cert{background:#fff;border:6px double #b08d3c;text-align:center;padding:1.6rem 1rem;margin:1rem 0}
+.cert h2{margin:.2rem 0;font-size:1.5rem}.cert .n{font-size:2rem;font-style:italic;margin:.6rem 0}
+footer{margin-top:2.5rem;border-top:1px solid #ccc;padding-top:1rem;font-size:.95rem}
+</style></head><body>
+<h1>What to write on a certificate</h1>
+<p>A certificate needs five things: a title, the recipient, the reason, a date and a signer. Choose a title and a reason below, fill in the names, and copy the finished wording. Everything runs in your browser and nothing is sent anywhere.</p>
+<label>Title <select id="t"></select></label>
+<label>Reason <select id="r"></select></label>
+<label>Recipient <input id="n" value="Maria Gonzalez" style="width:100%"></label>
+<label>Organisation <input id="o" value="Riverside School" style="width:100%"></label>
+<label>Date <input id="d" value="December 12, 2026"></label>
+<label>Signer <input id="s" value="A. Martin, Principal" style="width:100%"></label>
+<div class="cert"><div id="po"></div><h2 id="pt"></h2><div>is proudly presented to</div><div class="n" id="pn"></div><div id="pr"></div><p id="pd"></p><div id="ps"></div></div>
+<button id="c">Copy the text</button> <span id="ok"></span>
+<h2>Which title for which occasion</h2>
+<ul>
+<li><strong>Achievement</strong> and <strong>Excellence</strong>: a result that stood out (a grade, a project, a test).</li>
+<li><strong>Completion</strong>: the person finished a course or program, no ranking implied.</li>
+<li><strong>Participation</strong>: everyone who took part, the safe choice for a whole class or team.</li>
+<li><strong>Appreciation</strong>: thanks for volunteering or help, from a club, a school or a team.</li>
+<li><strong>Employee of the Month</strong>, <strong>MVP</strong>, <strong>Super Star</strong>, <strong>Reading Champion</strong>: named awards, best with a short specific reason.</li></ul>
+<p>Keep the reason to one line. A specific reason (the course name, the season, the book count) reads better than a generic compliment, and a long name needs room: check it with the <a href="../name-length/">name length calculator</a>.</p>
+<footer>
+<p>To print it, the free Android app <a href="https://play.google.com/store/apps/details?id=com.play3rs.certificatemaker&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dcertificate-wording">Certificate Maker</a> puts this wording on a ready design (A4 or US Letter, landscape or portrait, several styles and color schemes) and exports a PDF. For a whole class, <a href="../">check the CSV list first</a> (bulk import is a Pro feature of the app). The app has ads.</p>
+</footer>
+<script>
+const T=["Certificate of Achievement", "Certificate of Appreciation", "Certificate of Completion", "Certificate of Excellence", "Certificate of Participation", "Most Valuable Player", "Employee of the Month", "Super Star Award", "Reading Champion"],R=["for outstanding achievement and dedication", "in recognition of exceptional performance", "for successfully completing the course", "with sincere gratitude for valuable contributions", "for great team spirit throughout the season", "for shining bright every single day", "for reading with passion and curiosity"];
+const $=i=>document.getElementById(i);
+T.forEach((x,i)=>$("t").add(new Option(x,i)));R.forEach((x,i)=>$("r").add(new Option(x,i)));
+$("r").value=0;
+function txt(){return [$("o").value,T[$("t").value],"is proudly presented to",$("n").value,R[$("r").value],$("d").value,$("s").value].filter(Boolean).join("\n")}
+function render(){$("po").textContent=$("o").value;$("pt").textContent=T[$("t").value];$("pn").textContent=$("n").value;$("pr").textContent=R[$("r").value];$("pd").textContent=$("d").value;$("ps").textContent=$("s").value}
+["t","r","n","o","d","s"].forEach(i=>$(i).oninput=render);
+$("c").onclick=()=>{navigator.clipboard.writeText(txt()).then(()=>$("ok").textContent="Copied")};
+render();
+</script></body></html>
