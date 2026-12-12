@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frases para certificado: o que escrever em um certificado de conclusão, reconhecimento ou participação</title>
+<meta name="description" content="Gerador gratuito de texto para certificado: escolha um título e um motivo, adicione nome, data e assinatura e copie o texto pronto. 9 títulos e 7 frases para escola, esporte, cursos e empresa. Funciona no navegador.">
+<link rel="canonical" href="https://ricco020.github.io/certificate-csv-checker/frases-para-certificado/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/certificate-csv-checker/certificate-wording/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/certificate-csv-checker/frases-para-certificado/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/certificate-csv-checker/frases-para-certificado-es/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/certificate-csv-checker/frasi-per-attestato/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/certificate-csv-checker/certificate-wording/">
+<style>
+body{font:16px/1.55 Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#1d1b16;background:#faf7f0}
+h1{font-size:1.7rem;margin-bottom:.2rem}label{display:block;margin:.5rem 0}input,select,button{font:inherit;padding:.3rem}
+.cert{background:#fff;border:6px double #b08d3c;text-align:center;padding:1.6rem 1rem;margin:1rem 0}
+.cert h2{margin:.2rem 0;font-size:1.5rem}.cert .n{font-size:2rem;font-style:italic;margin:.6rem 0}
+footer{margin-top:2.5rem;border-top:1px solid #ccc;padding-top:1rem;font-size:.95rem}
+</style></head><body>
+<h1>O que escrever em um certificado</h1>
+<p>Um certificado precisa de cinco coisas: um título, o nome de quem recebe, o motivo, a data e quem assina. Escolha um título e um motivo, preencha os nomes e copie o texto pronto. Tudo roda no seu navegador, nada é enviado.</p>
+<label>Título <select id="t"></select></label>
+<label>Motivo <select id="r"></select></label>
+<label>Quem recebe <input id="n" value="Ana Souza" style="width:100%"></label>
+<label>Instituição <input id="o" value="Escola Monte Verde" style="width:100%"></label>
+<label>Data <input id="d" value="12 de dezembro de 2026"></label>
+<label>Assinatura <input id="s" value="M. Lima, Diretora" style="width:100%"></label>
+<div class="cert"><div id="po"></div><h2 id="pt"></h2><div>é concedido a</div><div class="n" id="pn"></div><div id="pr"></div><p id="pd"></p><div id="ps"></div></div>
+<button id="c">Copiar o texto</button> <span id="ok"></span>
+<h2>Qual título para cada ocasião</h2>
+<ul>
+<li><strong>Conquista</strong> e <strong>Excelência</strong>: um resultado que se destacou (uma nota, um projeto, uma prova).</li><li><strong>Conclusão</strong>: a pessoa terminou um curso ou programa, sem classificação.</li><li><strong>Participação</strong>: para todos que participaram, a escolha segura para uma turma ou equipe inteira.</li><li><strong>Reconhecimento</strong>: agradecimento por voluntariado ou ajuda, de um clube, escola ou equipe.</li><li><strong>Funcionário do Mês</strong>, <strong>Melhor Jogador</strong>, <strong>Super Estrela</strong>, <strong>Campeão de Leitura</strong>: prêmios com nome, melhores com um motivo curto e concreto.</li></ul>
+<p>Mantenha o motivo em uma linha. Um motivo concreto (o nome do curso, a temporada, o número de livros) soa melhor que um elogio genérico, e um nome longo precisa de espaço: confira com a <a href="../name-length/">calculadora de tamanho do nome</a> (em inglês).</p>
+<footer>
+<p>Para imprimir, o app Android gratuito <a href="https://play.google.com/store/apps/details?id=com.play3rs.certificatemaker&amp;hl=pt-BR&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dcertificate-wording-pt">Certificate Maker</a> coloca este texto em um modelo pronto (A4 ou Carta, paisagem ou retrato, vários estilos e cores) e exporta em PDF. Para uma turma inteira, <a href="../">confira a lista CSV antes</a> (a importação em lote é um recurso Pro do app). O app tem anúncios.</p>
+<p>Outros idiomas : <a href="../certificate-wording/" hreflang="en">English</a> · <a href="../frases-para-certificado-es/" hreflang="es">Español</a> · <a href="../frasi-per-attestato/" hreflang="it">Italiano</a></p>
+</footer>
+<script>
+const T=["Certificado de Conquista", "Certificado de Reconhecimento", "Certificado de Conclusão", "Certificado de Excelência", "Certificado de Participação", "Melhor Jogador", "Funcionário do Mês", "Diploma de Super Estrela", "Campeão de Leitura"],R=["pelo excelente desempenho e dedicação", "em reconhecimento ao desempenho excepcional", "por concluir o curso com sucesso", "com sincera gratidão pelas valiosas contribuições", "pelo grande espírito de equipe durante toda a temporada", "por brilhar todos os dias", "por ler com paixão e curiosidade"],AW="é concedido a",OK="Copiado";
+const $=i=>document.getElementById(i);
+T.forEach((x,i)=>$("t").add(new Option(x,i)));R.forEach((x,i)=>$("r").add(new Option(x,i)));
+$("r").value=0;
+function txt(){return [$("o").value,T[$("t").value],AW,$("n").value,R[$("r").value],$("d").value,$("s").value].filter(Boolean).join("\n")}
+function render(){$("po").textContent=$("o").value;$("pt").textContent=T[$("t").value];$("pn").textContent=$("n").value;$("pr").textContent=R[$("r").value];$("pd").textContent=$("d").value;$("ps").textContent=$("s").value}
+["t","r","n","o","d","s"].forEach(i=>$(i).oninput=render);
+$("c").onclick=()=>{navigator.clipboard.writeText(txt()).then(()=>$("ok").textContent=OK)};
+render();
+</script></body></html>
