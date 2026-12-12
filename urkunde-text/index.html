@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urkunde Text: was auf eine Urkunde schreiben, für Teilnahme, Anerkennung oder Abschluss</title>
+<meta name="description" content="Kostenloser Urkunden-Textgenerator: Titel und Begründung wählen, Name, Datum und Unterschrift ergänzen, fertigen Text kopieren. 9 Titel und 7 Formulierungen für Schule, Sport, Kurse und Firma. Läuft im Browser.">
+<link rel="canonical" href="https://ricco020.github.io/certificate-csv-checker/urkunde-text/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/certificate-csv-checker/certificate-wording/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/certificate-csv-checker/frases-para-certificado/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/certificate-csv-checker/frases-para-certificado-es/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/certificate-csv-checker/frasi-per-attestato/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/certificate-csv-checker/texte-diplome-attestation/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/certificate-csv-checker/urkunde-text/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/certificate-csv-checker/certificate-wording/">
+<style>
+body{font:16px/1.55 Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#1d1b16;background:#faf7f0}
+h1{font-size:1.7rem;margin-bottom:.2rem}label{display:block;margin:.5rem 0}input,select,button{font:inherit;padding:.3rem}
+.cert{background:#fff;border:6px double #b08d3c;text-align:center;padding:1.6rem 1rem;margin:1rem 0}
+.cert h2{margin:.2rem 0;font-size:1.5rem}.cert .n{font-size:2rem;font-style:italic;margin:.6rem 0}
+footer{margin-top:2.5rem;border-top:1px solid #ccc;padding-top:1rem;font-size:.95rem}
+</style></head><body>
+<h1>Was schreibt man auf eine Urkunde</h1>
+<p>Eine Urkunde braucht fünf Dinge: einen Titel, den Namen der geehrten Person, die Begründung, das Datum und die Unterschrift. Wählen Sie Titel und Begründung, tragen Sie die Namen ein und kopieren Sie den fertigen Text. Alles läuft in Ihrem Browser, nichts wird gesendet.</p>
+<label>Titel <select id="t"></select></label>
+<label>Begründung <select id="r"></select></label>
+<label>Empfänger <input id="n" value="Lena Schmidt" style="width:100%"></label>
+<label>Organisation <input id="o" value="Grundschule am See" style="width:100%"></label>
+<label>Datum <input id="d" value="12. Dezember 2026"></label>
+<label>Unterschrift <input id="s" value="K. Wagner, Schulleitung" style="width:100%"></label>
+<div class="cert"><div id="po"></div><h2 id="pt"></h2><div>wird hiermit verliehen an</div><div class="n" id="pn"></div><div id="pr"></div><p id="pd"></p><div id="ps"></div></div>
+<button id="c">Text kopieren</button> <span id="ok"></span>
+<h2>Welcher Titel für welchen Anlass</h2>
+<ul>
+<li><strong>Besondere Leistungen</strong> und <strong>herausragende Leistung</strong>: ein Ergebnis, das heraussticht (eine Note, ein Projekt, eine Prüfung).</li><li><strong>Abschlussurkunde</strong>: die Person hat einen Kurs oder ein Programm beendet, ohne Rangfolge.</li><li><strong>Teilnahmeurkunde</strong>: für alle, die mitgemacht haben, die sichere Wahl für eine ganze Klasse oder Mannschaft.</li><li><strong>Anerkennung</strong>: Dank für Ehrenamt oder Hilfe, von einem Verein, einer Schule oder einem Team.</li><li><strong>Mitarbeiter des Monats</strong>, <strong>Wertvollster Spieler</strong>, <strong>Superstar</strong>, <strong>Lesechampion</strong>: Preise mit Namen, am besten mit einer kurzen, konkreten Begründung.</li></ul>
+<p>Halten Sie die Begründung auf einer Zeile. Eine konkrete Begründung (der Kursname, die Saison, die Zahl der Bücher) wirkt besser als ein allgemeines Lob, und ein langer Name braucht Platz: prüfen Sie ihn mit dem <a href="../name-length/">Namenslängen-Rechner</a> (auf Englisch).</p>
+<footer>
+<p>Zum Drucken setzt die kostenlose Android-App <a href="https://play.google.com/store/apps/details?id=com.play3rs.certificatemaker&amp;hl=de&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dcertificate-wording-de">Certificate Maker</a> diesen Text auf eine fertige Vorlage (A4 oder Letter, Quer- oder Hochformat, mehrere Stile und Farben) und exportiert ein PDF. Für eine ganze Klasse <a href="../">zuerst die CSV-Liste prüfen</a> (der Massenimport ist eine Pro-Funktion der App). Die App enthält Werbung.</p>
+<p>Weitere Sprachen : <a href="../certificate-wording/" hreflang="en">English</a> · <a href="../frases-para-certificado/" hreflang="pt">Português</a> · <a href="../frases-para-certificado-es/" hreflang="es">Español</a> · <a href="../frasi-per-attestato/" hreflang="it">Italiano</a> · <a href="../texte-diplome-attestation/" hreflang="fr">Français</a></p>
+</footer>
+<script>
+const T=["Urkunde für besondere Leistungen", "Urkunde der Anerkennung", "Abschlussurkunde", "Urkunde für herausragende Leistung", "Teilnahmeurkunde", "Wertvollster Spieler", "Mitarbeiter des Monats", "Superstar-Urkunde", "Lesechampion"],R=["für herausragende Leistungen und Engagement", "in Anerkennung außergewöhnlicher Leistung", "für den erfolgreichen Abschluss des Kurses", "mit aufrichtigem Dank für wertvolle Beiträge", "für großartigen Teamgeist während der ganzen Saison", "fürs Strahlen an jedem einzelnen Tag", "für das Lesen mit Leidenschaft und Neugier"],AW="wird hiermit verliehen an",OK="Kopiert";
+const $=i=>document.getElementById(i);
+T.forEach((x,i)=>$("t").add(new Option(x,i)));R.forEach((x,i)=>$("r").add(new Option(x,i)));
+$("r").value=0;
+function txt(){return [$("o").value,T[$("t").value],AW,$("n").value,R[$("r").value],$("d").value,$("s").value].filter(Boolean).join("\n")}
+function render(){$("po").textContent=$("o").value;$("pt").textContent=T[$("t").value];$("pn").textContent=$("n").value;$("pr").textContent=R[$("r").value];$("pd").textContent=$("d").value;$("ps").textContent=$("s").value}
+["t","r","n","o","d","s"].forEach(i=>$(i).oninput=render);
+$("c").onclick=()=>{navigator.clipboard.writeText(txt()).then(()=>$("ok").textContent=OK)};
+render();
+</script></body></html>

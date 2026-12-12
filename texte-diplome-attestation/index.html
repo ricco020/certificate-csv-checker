@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Texte de diplôme et d’attestation : quoi écrire sur un certificat de réussite, de participation ou de fin de formation</title>
+<meta name="description" content="Générateur gratuit de texte pour diplôme et attestation : choisissez un titre et un motif, ajoutez le nom, la date et le signataire, copiez le texte final. 9 titres et 7 formules pour l’école, le sport, la formation et l’entreprise. Fonctionne dans le navigateur.">
+<link rel="canonical" href="https://ricco020.github.io/certificate-csv-checker/texte-diplome-attestation/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/certificate-csv-checker/certificate-wording/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/certificate-csv-checker/frases-para-certificado/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/certificate-csv-checker/frases-para-certificado-es/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/certificate-csv-checker/frasi-per-attestato/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/certificate-csv-checker/texte-diplome-attestation/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/certificate-csv-checker/urkunde-text/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/certificate-csv-checker/certificate-wording/">
+<style>
+body{font:16px/1.55 Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#1d1b16;background:#faf7f0}
+h1{font-size:1.7rem;margin-bottom:.2rem}label{display:block;margin:.5rem 0}input,select,button{font:inherit;padding:.3rem}
+.cert{background:#fff;border:6px double #b08d3c;text-align:center;padding:1.6rem 1rem;margin:1rem 0}
+.cert h2{margin:.2rem 0;font-size:1.5rem}.cert .n{font-size:2rem;font-style:italic;margin:.6rem 0}
+footer{margin-top:2.5rem;border-top:1px solid #ccc;padding-top:1rem;font-size:.95rem}
+</style></head><body>
+<h1>Quoi écrire sur un diplôme ou un certificat</h1>
+<p>Un certificat demande cinq éléments : un titre, le nom du lauréat, le motif, la date et le signataire. Choisissez un titre et un motif, remplissez les noms et copiez le texte final. Tout se passe dans votre navigateur, rien n’est envoyé.</p>
+<label>Titre <select id="t"></select></label>
+<label>Motif <select id="r"></select></label>
+<label>Lauréat <input id="n" value="Camille Martin" style="width:100%"></label>
+<label>Organisme <input id="o" value="École des Pins" style="width:100%"></label>
+<label>Date <input id="d" value="12 décembre 2026"></label>
+<label>Signataire <input id="s" value="N. Bernard, Directrice" style="width:100%"></label>
+<div class="cert"><div id="po"></div><h2 id="pt"></h2><div>est décerné à</div><div class="n" id="pn"></div><div id="pr"></div><p id="pd"></p><div id="ps"></div></div>
+<button id="c">Copier le texte</button> <span id="ok"></span>
+<h2>Quel titre pour quelle occasion</h2>
+<ul>
+<li><strong>Réussite</strong> et <strong>Excellence</strong> : un résultat remarquable (une note, un projet, un examen).</li><li><strong>Fin de formation</strong> : la personne a terminé un cours ou un programme, sans classement.</li><li><strong>Participation</strong> : pour tous les participants, le choix sûr pour une classe ou une équipe entière.</li><li><strong>Reconnaissance</strong> : un remerciement pour du bénévolat ou une aide, d’un club, d’une école ou d’une équipe.</li><li><strong>Employé du mois</strong>, <strong>Meilleur joueur</strong>, <strong>Super star</strong>, <strong>Champion de lecture</strong> : des prix nommés, meilleurs avec un motif court et précis.</li></ul>
+<p>Gardez le motif sur une ligne. Un motif précis (le nom du cours, la saison, le nombre de livres) sonne mieux qu’un compliment général, et un nom long demande de la place : vérifiez-le avec le <a href="../name-length/">calculateur de longueur du nom</a> (en anglais).</p>
+<footer>
+<p>Pour l’imprimer, l’app Android gratuite <a href="https://play.google.com/store/apps/details?id=com.play3rs.certificatemaker&amp;hl=fr&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dcertificate-wording-fr">Certificate Maker</a> place ce texte sur un modèle prêt (A4 ou Letter, paysage ou portrait, plusieurs styles et couleurs) et l’exporte en PDF. Pour une classe entière, <a href="../">vérifiez d’abord la liste CSV</a> (l’import en lot est une fonction Pro de l’app). L’app contient des publicités.</p>
+<p>Autres langues : <a href="../certificate-wording/" hreflang="en">English</a> · <a href="../frases-para-certificado/" hreflang="pt">Português</a> · <a href="../frases-para-certificado-es/" hreflang="es">Español</a> · <a href="../frasi-per-attestato/" hreflang="it">Italiano</a> · <a href="../urkunde-text/" hreflang="de">Deutsch</a></p>
+</footer>
+<script>
+const T=["Certificat de réussite", "Certificat de reconnaissance", "Certificat de fin de formation", "Certificat d'excellence", "Certificat de participation", "Meilleur joueur", "Employé du mois", "Diplôme de super star", "Champion de lecture"],R=["pour son parcours remarquable et son dévouement", "en reconnaissance d'une performance exceptionnelle", "pour avoir terminé la formation avec succès", "avec toute notre gratitude pour sa précieuse contribution", "pour son bel esprit d'équipe tout au long de la saison", "pour avoir brillé chaque jour", "pour avoir lu avec passion et curiosité"],AW="est décerné à",OK="Copié";
+const $=i=>document.getElementById(i);
+T.forEach((x,i)=>$("t").add(new Option(x,i)));R.forEach((x,i)=>$("r").add(new Option(x,i)));
+$("r").value=0;
+function txt(){return [$("o").value,T[$("t").value],AW,$("n").value,R[$("r").value],$("d").value,$("s").value].filter(Boolean).join("\n")}
+function render(){$("po").textContent=$("o").value;$("pt").textContent=T[$("t").value];$("pn").textContent=$("n").value;$("pr").textContent=R[$("r").value];$("pd").textContent=$("d").value;$("ps").textContent=$("s").value}
+["t","r","n","o","d","s"].forEach(i=>$(i).oninput=render);
+$("c").onclick=()=>{navigator.clipboard.writeText(txt()).then(()=>$("ok").textContent=OK)};
+render();
+</script></body></html>
